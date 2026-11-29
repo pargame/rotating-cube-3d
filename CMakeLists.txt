@@ -35,8 +35,8 @@ if(ENABLE_METAL AND APPLE)
     target_include_directories(metal_rotating_cube PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
         ${CMAKE_CURRENT_SOURCE_DIR}/backends/metal
-        ${CMAKE_CURRENT_SOURCE_DIR}/metal-cpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/metal-cpp-extensions
+        ${CMAKE_CURRENT_SOURCE_DIR}/backends/metal/third_party/metal-cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/backends/metal/third_party/metal-cpp-extensions
     )
 
     target_link_libraries(metal_rotating_cube PRIVATE
