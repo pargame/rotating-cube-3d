@@ -132,6 +132,10 @@ GPU가 그린 픽셀 배열은 메모리 조각일 뿐이며 물리 화면의 �
 
 ![기준 좌표계의 상대성 사슬: Local에서 Screen 공간까지의 6단계 변환](./images/04-coordinate-spaces-chain.svg)
 
+![관점의 전이 애니메이션: 작은 큐브가 Local → World → View → Clip → NDC → Screen 공간을 차례로 거치는 과정](./images/04-coordinate-spaces-chain.webp)
+
+<sub>▶ 원본 영상(1080p): [coordinate-spaces-chain.mp4](./videos/coordinate-spaces-chain.mp4)</sub>
+
 | 순서 | 좌표계 명칭 | 기준점 (Origin) | 의미론적 목적 |
 | :--- | :--- | :--- | :--- |
 | **1** | **개체 고유 공간 (Local Space)** | 개별 개체의 중심점 | 개체 고유의 기하학적 형태를 외부 환경과 무관하게 독립 정의 |
