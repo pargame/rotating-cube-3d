@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6F8FC"/>
+      <stop offset="100%" stop-color="#EEF2F8"/>
+    </linearGradient>
+    <radialGradient id="litSphere" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="35%" stop-color="#38BDF8"/>
+      <stop offset="75%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </radialGradient>
+    <radialGradient id="matteSphere" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </radialGradient>
+    <radialGradient id="metalSphere" cx="30%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="18%" stop-color="#FEF3C7"/>
+      <stop offset="48%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+      .title { font-size: 38px; font-weight: 700; fill: #0F172A; letter-spacing: -0.6px; }
+      .panel-title { font-size: 23px; font-weight: 700; fill: #0F172A; }
+      .sub { font-size: 15px; font-weight: 500; fill: #475569; }
+      .pill-amber { font-size: 14px; font-weight: 700; fill: #B45309; }
+      .pill-blue { font-size: 14px; font-weight: 700; fill: #1D4ED8; }
+      .pill-cyan { font-size: 14px; font-weight: 700; fill: #0369A1; }
+      .vec-lbl { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .step-title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+    </style>
+  </defs>
+
+  <rect width="1376" height="768" fill="url(#bgGrad)"/>
+  <text x="68" y="84" class="font title">Stage 7. Optical Evaluation &amp; Linear Radiance</text>
+
+  <!-- LEFT PANEL: Light-Material Geometry -->
+  <g filter="url(#cardShadow)">
+    <rect x="68" y="128" width="600" height="580" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <rect x="100" y="156" width="246" height="32" rx="16" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="223" y="177" text-anchor="middle" class="font pill-amber">Light–Surface Geometry</text>
+  <text x="100" y="222" class="font panel-title">Incident Light, Normal &amp; View Vectors</text>
+
+  <!-- Sun / Light Source -->
+  <g transform="translate(160, 288)">
+    <circle cx="0" cy="0" r="20" fill="#F59E0B"/>
+    <g stroke="#F59E0B" stroke-width="3" stroke-linecap="round">
+      <line x1="0" y1="-32" x2="0" y2="-25"/><line x1="0" y1="25" x2="0" y2="32"/>
+      <line x1="-32" y1="0" x2="-25" y2="0"/><line x1="25" y1="0" x2="32" y2="0"/>
+      <line x1="-22" y1="-22" x2="-17" y2="-17"/><line x1="17" y1="17" x2="22" y2="22"/>
+      <line x1="-22" y1="22" x2="-17" y2="17"/><line x1="17" y1="-17" x2="22" y2="-22"/>
+    </g>
+    <text x="0" y="54" text-anchor="middle" class="font pill-amber">Light Source</text>
+  </g>
+
+  <!-- Shaded 3D Sphere -->
+  <circle cx="368" cy="456" r="96" fill="url(#litSphere)" stroke="#1E3A8A" stroke-width="2"/>
+  <!-- Surface Point -->
+  <circle cx="368" cy="360" r="5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Vectors: L, N, V -->
+  <line x1="184" y1="304" x2="358" y2="356" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrAmber)"/>
+  <text x="256" y="318" class="mono vec-lbl" fill="#B45309">L</text>
+
+  <line x1="368" y1="360" x2="368" y2="262" stroke="#0EA5E9" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <text x="382" y="286" class="mono vec-lbl" fill="#0369A1">N (Normal)</text>
+
+  <line x1="376" y1="356" x2="536" y2="294" stroke="#2563EB" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <text x="478" y="344" class="mono vec-lbl" fill="#1D4ED8">V (View)</text>
+
+  <!-- Eye / Sensor icon -->
+  <g transform="translate(548, 276)">
+    <path d="M0,14 Q22,-4 44,14 Q22,32 0,14 Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.4"/>
+    <circle cx="22" cy="14" r="7" fill="#2563EB"/>
+    <text x="22" y="46" text-anchor="middle" class="font pill-blue">Eye</text>
+  </g>
+
+  <!-- Stage 7 Left Summary Box -->
+  <rect x="100" y="582" width="536" height="94" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <text x="368" y="616" text-anchor="middle" class="font pill-blue">Turns Flat 2D Silhouettes Into 3D Form</text>
+  <text x="368" y="646" text-anchor="middle" class="font sub">Computes outgoing radiance along view ray V at each visible surface point.</text>
+
+  <!-- RIGHT PANEL: Material BRDF & Linear HDR Output -->
+  <g filter="url(#cardShadow)">
+    <rect x="708" y="128" width="600" height="580" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <rect x="740" y="156" width="254" height="32" rx="16" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="867" y="177" text-anchor="middle" class="font pill-blue">Material BRDF · Linear Space</text>
+  <text x="740" y="222" class="font panel-title">Diffuse, Specular &amp; HDR Radiance</text>
+
+  <!-- Card 1: Diffuse (Lambert) -->
+  <rect x="740" y="254" width="536" height="132" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <circle cx="804" cy="320" r="38" fill="url(#matteSphere)" stroke="#1E3A8A" stroke-width="1.8"/>
+  <text x="868" y="294" class="font step-title">Diffuse Reflection (Lambert)</text>
+  <text x="868" y="322" class="font sub">Light scatters evenly in all directions (matte surfaces).</text>
+  <text x="868" y="352" class="mono pill-blue">L_diff = Albedo · max(N · L, 0)</text>
+
+  <!-- Card 2: Specular (Cook-Torrance PBR) -->
+  <rect x="740" y="406" width="536" height="132" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <circle cx="804" cy="472" r="38" fill="url(#metalSphere)" stroke="#0F172A" stroke-width="1.8"/>
+  <text x="868" y="446" class="font step-title">Specular Highlight (Cook-Torrance PBR)</text>
+  <text x="868" y="474" class="font sub">Microfacet reflection shaped by Roughness &amp; Metallic.</text>
+  <text x="868" y="504" class="mono pill-cyan">L_spec = D(α) · F(V,H) · G / (4·N·L·N·V)</text>
+
+  <!-- Output Box: Linear HDR -->
+  <rect x="740" y="562" width="536" height="114" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="1008" y="598" text-anchor="middle" class="mono pill-amber">Output: Unbounded Linear HDR Radiance [0, ∞)</text>
+  <text x="1008" y="628" text-anchor="middle" class="font sub">All lighting &amp; blending stay in physically linear energy space.</text>
+  <text x="1008" y="654" text-anchor="middle" class="font sub">Display compression &amp; gamma encoding happen next (Stage 8).</text>
+</svg>

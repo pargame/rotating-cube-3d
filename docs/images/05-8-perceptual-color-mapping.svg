@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" width="1376" height="768">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6F8FC"/>
+      <stop offset="100%" stop-color="#EEF2F8"/>
+    </linearGradient>
+    <linearGradient id="smoothGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="35%" stop-color="#1D4ED8"/>
+      <stop offset="70%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+      .title { font-size: 38px; font-weight: 700; fill: #0F172A; letter-spacing: -0.6px; }
+      .panel-title { font-size: 23px; font-weight: 700; fill: #0F172A; }
+      .sub { font-size: 15px; font-weight: 500; fill: #475569; }
+      .pill-amber { font-size: 14px; font-weight: 700; fill: #B45309; }
+      .pill-blue { font-size: 14px; font-weight: 700; fill: #1D4ED8; }
+      .pill-cyan { font-size: 14px; font-weight: 700; fill: #0369A1; }
+      .step-title { font-size: 18px; font-weight: 700; fill: #0F172A; }
+    </style>
+  </defs>
+
+  <rect width="1376" height="768" fill="url(#bgGrad)"/>
+  <text x="68" y="84" class="font title">Stage 8. Perceptual Color Mapping &amp; Quantization</text>
+
+  <!-- LEFT PANEL: Tone Mapping & sRGB Gamma -->
+  <g filter="url(#cardShadow)">
+    <rect x="68" y="128" width="600" height="580" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <rect x="100" y="156" width="276" height="32" rx="16" fill="#EFF6FF" stroke="#3B82F6"/>
+  <text x="238" y="177" text-anchor="middle" class="font pill-blue">HDR Compression &amp; Gamma</text>
+  <text x="100" y="222" class="font panel-title">Tone Mapping &amp; sRGB Encoding</text>
+
+  <!-- Step 8.1: Tone Mapping -->
+  <rect x="100" y="254" width="536" height="196" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <g transform="translate(122, 280)">
+    <rect x="0" y="0" width="124" height="106" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <line x1="16" y1="90" x2="110" y2="90" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="16" y1="90" x2="16" y2="16" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="16" y1="26" x2="110" y2="26" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <path d="M 16 90 C 38 86, 56 32, 108 26" fill="none" stroke="#F59E0B" stroke-width="3.2" stroke-linecap="round"/>
+    <text x="63" y="128" text-anchor="middle" class="mono sub">HDR → [0, 1]</text>
+  </g>
+  <text x="266" y="298" class="font step-title">1. Dynamic Range Compression</text>
+  <text x="266" y="328" class="font sub">Maps unbounded linear HDR [0, ∞)</text>
+  <text x="266" y="352" class="font sub">into finite display luminance [0, 1].</text>
+  <text x="266" y="388" class="font pill-amber">Reinhard / ACES (or LDR Clamp)</text>
+  <text x="266" y="416" class="font sub">Preserves bright highlight detail.</text>
+
+  <!-- Step 8.2: sRGB Gamma Encoding -->
+  <rect x="100" y="472" width="536" height="204" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+  <g transform="translate(122, 498)">
+    <rect x="0" y="0" width="124" height="106" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <line x1="16" y1="90" x2="110" y2="90" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="16" y1="90" x2="16" y2="16" stroke="#94A3B8" stroke-width="1.5"/>
+    <line x1="16" y1="90" x2="108" y2="18" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <path d="M 16 90 Q 32 28 108 18" fill="none" stroke="#2563EB" stroke-width="3.2" stroke-linecap="round"/>
+    <text x="63" y="128" text-anchor="middle" class="mono sub">x^(1/2.2)</text>
+  </g>
+  <text x="266" y="516" class="font step-title">2. Perceptual Gamma (sRGB)</text>
+  <text x="266" y="546" class="font sub">Matches non-linear human eye</text>
+  <text x="266" y="570" class="font sub">sensitivity &amp; display color gamut.</text>
+  <text x="266" y="606" class="font pill-blue">More precision for dark tones</text>
+  <text x="266" y="634" class="font sub">Often auto-applied by _sRGB targets.</text>
+
+  <!-- RIGHT PANEL: Bit-Depth Quantization -->
+  <g filter="url(#cardShadow)">
+    <rect x="708" y="128" width="600" height="580" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  </g>
+  <rect x="740" y="156" width="276" height="32" rx="16" fill="#ECFEFF" stroke="#0EA5E9"/>
+  <text x="878" y="177" text-anchor="middle" class="font pill-cyan">Discrete Channel Precision</text>
+  <text x="740" y="222" class="font panel-title">3. Bit-Depth Quantization</text>
+
+  <!-- Continuous vs Quantized Comparison -->
+  <g transform="translate(740, 254)">
+    <!-- 8-bit / Smooth -->
+    <text x="0" y="24" class="font step-title">8-bit / ch  (256 levels · 0–255)</text>
+    <text x="536" y="24" text-anchor="end" class="font pill-blue">Smooth Gradient</text>
+    <rect x="0" y="38" width="536" height="52" rx="10" fill="url(#smoothGrad)" stroke="#CBD5E1" stroke-width="1.5"/>
+
+    <!-- 4-bit / Banding -->
+    <text x="0" y="130" class="font step-title">4-bit / ch  (16 levels · Visible Banding)</text>
+    <g transform="translate(0, 144)">
+      <rect x="0" y="0" width="64" height="52" rx="6" fill="#0F172A"/>
+      <rect x="67" y="0" width="64" height="52" rx="6" fill="#1E3A8A"/>
+      <rect x="134" y="0" width="64" height="52" rx="6" fill="#1D4ED8"/>
+      <rect x="201" y="0" width="64" height="52" rx="6" fill="#2563EB"/>
+      <rect x="268" y="0" width="64" height="52" rx="6" fill="#0EA5E9"/>
+      <rect x="335" y="0" width="64" height="52" rx="6" fill="#38BDF8"/>
+      <rect x="402" y="0" width="64" height="52" rx="6" fill="#BAE6FD"/>
+      <rect x="469" y="0" width="67" height="52" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    </g>
+
+    <!-- 2-bit / Posterization -->
+    <text x="0" y="236" class="font step-title">2-bit / ch  (4 levels · Posterization)</text>
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="130" height="52" rx="6" fill="#0F172A"/>
+      <rect x="135" y="0" width="130" height="52" rx="6" fill="#1D4ED8"/>
+      <rect x="270" y="0" width="130" height="52" rx="6" fill="#38BDF8"/>
+      <rect x="405" y="0" width="131" height="52" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+    </g>
+
+    <!-- Summary Box -->
+    <rect x="0" y="328" width="536" height="94" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+    <text x="268" y="362" text-anchor="middle" class="mono pill-blue">Float [0.0, 1.0] → Integer RGB (8-bit / 10-bit)</text>
+    <text x="268" y="394" text-anchor="middle" class="font sub">Final discrete pixel buffer ready for swapchain presentation (Stage 9).</text>
+  </g>
+</svg>
